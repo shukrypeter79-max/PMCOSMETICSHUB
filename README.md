@@ -1,16 +1,39 @@
-# Introduction to GitHub
+# PMCOSMETICSHUB (fork)
 
-<img src="https://octodex.github.com/images/Professortocat_v2.png" align="right" height="200px" />
+فورك من `PMCOSMETICSHUB/PMCOSMETICSHUB`. المستودع الأب متجمّد، وده الفورك
+الوحيد اللي فيه إصلاحات الأمان — **متقدّم 6 كوميت، متأخر 0**.
 
-Hey shukrypeter102-arch!
+## الكوميتات اللي هنا فقط
 
-Mona here. I'm done preparing your exercise. Hope you enjoy! 💚
+| الكوميت | الإصلاح |
+|---|---|
+| `24aefed` | فرض `JWT_SECRET` والتحقق من ترويسة `Bearer` |
+| `c797297` | منع تصعيد الصلاحيات + إزالة JWT fallback |
+| `c9cab05` | رفض الـfallback غير الآمن وترويسات الauth المشوّهة |
+| `56ae81e` | منع إتمام الدفع المزوّر + الاعتماد على إجمالي الأوردر من السيرفر |
+| `697943c` | استبدال workflow Deno غير المتعلق بالمشروع بفحص فراغات صحيح |
+| `b71abd4` | Deno CI (جاي من ناحية الأب) |
 
-Remember, it's self-paced so feel free to take a break! ☕️
+## الثغرات اللي اتقفلت
 
-[![](https://img.shields.io/badge/Go%20to%20Exercise-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/Pmcosmetics/Pmcosmetics-Hub-/issues/1)
+- `role` مقفول على `CUSTOMER` عند التسجيل الذاتي.
+- bcrypt cost 12، ومخرجات المستخدم بدون `password`.
+- `payments/verify/:paymentId` بترجع **501** بدل ما تأكّد دفعة، والمبلغ
+  بيتقرأ من `order.total` مش من request العميل.
 
----
+## الحالة
 
-&copy; 2025 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
+- **مافيش `prisma/schema.prisma`، ولا `package.json` لكل تطبيق** — الريبو ده
+  مش بيتبني لوحده. البناء الحقيقي في `shukrypeter102-arch/PM-COSMETICS-HUB`.
+- `index.html` هنا صفحة تعريف مقفولة، مش قائمة أسعار.
 
+## الهوية
+
+- الماستر: `01277981581` / دولي `201277981581`
+- إنستجرام: [@pm_cosmetics1](https://www.instagram.com/pm_cosmetics1/)
+
+## ملاحظات
+
+- رقم `01055655649` بتاع الكتالوج، مش رقم التواصل الرسمي.
+- صفحة GitHub course template اللي كانت هنا اتشالت، والرابط الميت
+  `Pmcosmetics/Pmcosmetics-Hub-/issues/1` (الريبو مش موجود) كذلك.
